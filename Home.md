@@ -5,8 +5,8 @@ Here you can view most of the systems in RDSLib, from Rarities to ArmorEffectIte
 
 ## Main Systems (for 0.2.2):
 ### [Rarities](rarities)
-### [Armor Effects](armoreffect)
-### [Custom Furnace](customfurnace)
+### [Armor Effects](armor-effect)
+### [Custom Furnace](custom-furnace)
 
 ## How to add RDSLib as a dependency:
 
