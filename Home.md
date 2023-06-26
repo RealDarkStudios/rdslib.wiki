@@ -14,9 +14,9 @@ First, add CurseMaven to your repositories block:
 ```gradle
 repositores {
     maven {
-        url "https://cursemaven.com
+        url "https://cursemaven.com"
         content {
-            includeGroup "curse.maven
+            includeGroup "curse.maven"
         }
     }
 }
