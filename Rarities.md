@@ -1,4 +1,3 @@
-# Rarities
 A custom rarity allows for the customization of an Item/Tab/Block name.
 
 To register a new Rarity, use Rarities.Builder():
