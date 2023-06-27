@@ -2,12 +2,12 @@
 
 
 
-## Main Systems (for 0.2.2):
+## Main Systems
 ### [Rarities](rarities)
 ### [Armor Effects](armor-effects)
 ### [Custom Furnace](custom-furnace)
 
-## How to add RDSLib as a dependency:
+## How to add RDSLib as a dependency
 
 First, add CurseMaven to your repositories block:
 ```gradle
