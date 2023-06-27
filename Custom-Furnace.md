@@ -465,6 +465,14 @@ public ItemStack quickMoveStack(Player pPlayer, int pIndex) {
     return copyOfSourceStack;
 }
 
+protected boolean canSmelt(ItemStack pStack) {
+    return this.level.getRecipeManager().getRecipeFor((RecipeType<AbstractFurnaceLikeRecipe>)this.recipeType, new SimpleContainer(pStack), this.level).isPresent();
+}
+
+protected boolean isFuel(ItemStack pStack) {
+    return ForgeHooks.getBurnTime(pStack, this.recipeType) > 0;
+}
+
 private void addPlayerInventory(Inventory playerInventory) {
     for (int i = 0; i < 3; ++i) {
         for (int l = 0; l < 9; ++l) {
@@ -579,26 +587,38 @@ public class ExampleFurnaceMenu extends AbstractContainerMenu {
     // THIS YOU HAVE TO DEFINE!
     private static final int TE_INVENTORY_SLOT_COUNT = 3;  // must be the number of slots you have!
 
-    @Override
-    public ItemStack quickMoveStack(Player playerIn, int index) {
-        Slot sourceSlot = slots.get(index);
+        @Override
+    public ItemStack quickMoveStack(Player pPlayer, int pIndex) {
+        Slot sourceSlot = slots.get(pIndex);
         if (sourceSlot == null || !sourceSlot.hasItem()) return ItemStack.EMPTY;  //EMPTY_ITEM
         ItemStack sourceStack = sourceSlot.getItem();
         ItemStack copyOfSourceStack = sourceStack.copy();
 
         // Check if the slot clicked is one of the vanilla container slots
-        if (index < VANILLA_FIRST_SLOT_INDEX + VANILLA_SLOT_COUNT) {
+        if (pIndex < VANILLA_FIRST_SLOT_INDEX + VANILLA_SLOT_COUNT) {
             // This is a vanilla container slot so merge the stack into the tile inventory
-            if (!moveItemStackTo(sourceStack, TE_INVENTORY_FIRST_SLOT_INDEX, TE_INVENTORY_FIRST_SLOT_INDEX + TE_INVENTORY_SLOT_COUNT, false)) {
-                return ItemStack.EMPTY;  // EMPTY_ITEM
+            if (canSmelt(sourceStack)) {
+                if (!moveItemStackTo(sourceStack, TE_INVENTORY_FIRST_SLOT_INDEX, TE_INVENTORY_FIRST_SLOT_INDEX + 1, false)) {
+                    return ItemStack.EMPTY;  // EMPTY_ITEM
+                }
+            } else if (isFuel(sourceStack)) {
+                if (!moveItemStackTo(sourceStack, TE_INVENTORY_FIRST_SLOT_INDEX + 1, TE_INVENTORY_FIRST_SLOT_INDEX + 2, false)) {
+                    return ItemStack.EMPTY;  // EMPTY_ITEM
+                }
+            } else if (pIndex >= VANILLA_FIRST_SLOT_INDEX + HOTBAR_SLOT_COUNT) {
+                if (!this.moveItemStackTo(sourceStack, VANILLA_FIRST_SLOT_INDEX, VANILLA_FIRST_SLOT_INDEX + HOTBAR_SLOT_COUNT, false)) {
+                    return ItemStack.EMPTY;
+                }
+            } else if (pIndex >= VANILLA_FIRST_SLOT_INDEX && !this.moveItemStackTo(sourceStack, VANILLA_FIRST_SLOT_INDEX + HOTBAR_SLOT_COUNT, VANILLA_SLOT_COUNT + TE_INVENTORY_SLOT_COUNT - 1, false)) {
+                return ItemStack.EMPTY;
             }
-        } else if (index < TE_INVENTORY_FIRST_SLOT_INDEX + TE_INVENTORY_SLOT_COUNT) {
+        } else if (pIndex < TE_INVENTORY_FIRST_SLOT_INDEX + TE_INVENTORY_SLOT_COUNT) {
             // This is a TE slot so merge the stack into the players inventory
             if (!moveItemStackTo(sourceStack, VANILLA_FIRST_SLOT_INDEX, VANILLA_FIRST_SLOT_INDEX + VANILLA_SLOT_COUNT, false)) {
                 return ItemStack.EMPTY;
             }
         } else {
-            System.out.println("Invalid slotIndex:" + index);
+            System.out.println("Invalid slotIndex:" + pIndex);
             return ItemStack.EMPTY;
         }
         // If stack size == 0 (the entire stack was moved) set slot contents to null
@@ -607,8 +627,16 @@ public class ExampleFurnaceMenu extends AbstractContainerMenu {
         } else {
             sourceSlot.setChanged();
         }
-        sourceSlot.onTake(playerIn, sourceStack);
+        sourceSlot.onTake(pPlayer, sourceStack);
         return copyOfSourceStack;
+    }
+
+    protected boolean canSmelt(ItemStack pStack) {
+        return this.level.getRecipeManager().getRecipeFor((RecipeType<AbstractFurnaceLikeRecipe>)this.recipeType, new SimpleContainer(pStack), this.level).isPresent();
+    }
+
+    protected boolean isFuel(ItemStack pStack) {
+        return ForgeHooks.getBurnTime(pStack, this.recipeType) > 0;
     }
 
     private void addPlayerInventory(Inventory playerInventory) {
