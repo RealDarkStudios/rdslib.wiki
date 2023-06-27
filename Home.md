@@ -1,5 +1,4 @@
 # Welcome to the RDSLib wiki!
-Here you can view most of the systems in RDSLib, from Rarities to ArmorEffectItem
 
 
 
