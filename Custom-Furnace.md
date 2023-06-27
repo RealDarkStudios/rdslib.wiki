@@ -466,11 +466,11 @@ public ItemStack quickMoveStack(Player pPlayer, int pIndex) {
 }
 
 protected boolean canSmelt(ItemStack pStack) {
-    return this.level.getRecipeManager().getRecipeFor((RecipeType<AbstractFurnaceLikeRecipe>)this.recipeType, new SimpleContainer(pStack), this.level).isPresent();
+    return this.level.getRecipeManager().getRecipeFor(ExampleFurnaceRecipe.Type.INSTANCE, new SimpleContainer(pStack), this.level).isPresent();
 }
 
 protected boolean isFuel(ItemStack pStack) {
-    return ForgeHooks.getBurnTime(pStack, this.recipeType) > 0;
+    return ForgeHooks.getBurnTime(pStack, ExampleFurnaceRecipe.Type.INSTANCE) > 0;
 }
 
 private void addPlayerInventory(Inventory playerInventory) {
@@ -632,11 +632,11 @@ public class ExampleFurnaceMenu extends AbstractContainerMenu {
     }
 
     protected boolean canSmelt(ItemStack pStack) {
-        return this.level.getRecipeManager().getRecipeFor((RecipeType<AbstractFurnaceLikeRecipe>)this.recipeType, new SimpleContainer(pStack), this.level).isPresent();
+        return this.level.getRecipeManager().getRecipeFor(ExampleFurnaceRecipe.Type.INSTANCE, new SimpleContainer(pStack), this.level).isPresent();
     }
 
     protected boolean isFuel(ItemStack pStack) {
-        return ForgeHooks.getBurnTime(pStack, this.recipeType) > 0;
+        return ForgeHooks.getBurnTime(pStack, ExampleFurnaceRecipe.Type.INSTANCE) > 0;
     }
 
     private void addPlayerInventory(Inventory playerInventory) {
