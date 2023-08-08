@@ -7,9 +7,6 @@
 ### [Armor Effects](armor-effects)
 ### [Custom Furnace](custom-furnace)
 
-## Upcoming in 0.0.3.0:
-### [Armor Trim Datagen (1.20)](armor-trim-datagen)
-
 ## How to add RDSLib as a dependency
 
 First, add CurseMaven to your repositories block:
