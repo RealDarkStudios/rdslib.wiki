@@ -1,33 +1,33 @@
-# Welcome to the RDSLib wiki!
+**This mod adds nothing on its own, rather, it is required by other mods!**
 
+## What is RDSLib?
 
+RDSLib is a simple library that adds many systems that are primarily used in RDS mods such as Masterful Mines.
 
-## Main Systems
-### [Rarities](rarities)
-### [Armor Effects](armor-effects)
-### [Custom Furnace](custom-furnace)
+Some examples are:
+- A simplified Rarity system in which you can change the style of an item, tab, etc.
+- A custom Armor system in which you can apply effects to a player based off the armor type they're wearing
+- A fully-fledged custom furnace system with integrations for JEI, EMI, and REI.
 
-## How to add RDSLib as a dependency
+There is also a [wiki](https://github.com/RealDarkStudios/rdslib/wiki) which is a Work in Progress
 
-First, add CurseMaven to your repositories block:
-```gradle
-repositores {
+## Adding RDSLib as a  dependency
+
+With the release of vX.0.3.0, there is now a [maven](https://maven.digitalunderworlds.com/#/).
+
+To use the maven, add
+```java
     maven {
-        url "https://cursemaven.com"
-        content {
-            includeGroup "curse.maven"
-        }
+        name = "Digitalunderworlds"
+        url = "https://maven.digitalunderworlds.com/releases"
     }
-}
+    // For SNAPSHOT releases, such as v4.0.3.0-SNAPSHOT-rc3
+    maven {
+        name = "Digitalunderworlds Snapshots"
+        url = "https://maven.digitalunderworlds.com/snapshots"
+    }
 ```
+to your `repositories` block.
 
-Then, add the implementation to your dependencies block:
-```gradle
-implementation fg.deobf("curse.maven:rdslib-880829:${rdslib_version_id}")
-```
+Then you can implement `"net.realdarkstudios:rdslib:${rdslib_ver}"` in your `dependencies` block
 
-And make sure you have a rdslib_version_id in your gradle.properties:
-```properties
-rdslib_version_id = 4609659
-# this is for 1.20.X-0.2.2, you can find the file id in the URL of the file you want
-```
