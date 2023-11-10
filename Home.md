@@ -1,6 +1,6 @@
 ## Main Systems
-- [Rarities](github.com/RealDarkStudios/rdslib/wiki/rarities)
-- [Custom Furnaces](github.com/RealDarkStudios/rdslib/wiki/custom_furnaces)
+- [Rarities](rarities)
+- [Custom Furnaces](custom_furnaces)
 
 ## Adding RDSLib as a dependency
 
