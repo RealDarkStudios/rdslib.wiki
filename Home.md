@@ -1,6 +1,6 @@
 ## Main Systems
-- [Rarities](rarities)
-- [Custom Furnaces](custom_furnaces)
+- [Rarities](Rarities)
+- [Custom Furnaces](Custom-Furnaces)
 
 ## Adding RDSLib as a dependency
 
