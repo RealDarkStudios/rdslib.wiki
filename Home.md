@@ -1,6 +1,7 @@
 ## Main Systems
 - [Rarities](Rarities)
 - [Custom Furnaces](Custom-Furnaces)
+- [Armor Effects](Armor-Effects)
 
 ## Adding RDSLib as a dependency
 
